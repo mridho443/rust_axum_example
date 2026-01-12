@@ -1,0 +1,39 @@
+services:
+  app:
+    container_name: axum_app
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      # Cache cargo registry and target to speed up builds and avoid host conflicts
+      - cargo_cache:/usr/local/cargo/registry
+      - target_cache:/app/target
+    environment:
+      - DATABASE_URL=postgres://admin:password@postgres:5432/axum_db
+      - JWT_SECRET=supersecretkey
+      - RUST_LOG=debug
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=3000
+    depends_on:
+      - postgres
+    # Use cargo watch for hot reloading
+    command: cargo watch -x run
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: axum_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: axum_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  cargo_cache:
+  target_cache:

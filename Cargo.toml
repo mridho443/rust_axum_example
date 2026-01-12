@@ -1,0 +1,24 @@
+[package]
+name = "axum_example"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+argon2 = "0.5.3"
+async-trait = "0.1.77"
+axum = "0.7.9"
+chrono = { version = "0.4.42", features = ["serde"] }
+dotenvy = "0.15.7"
+jsonwebtoken = "9.3.0"
+rust_decimal = "1.33.1"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.114"
+sqlx = { version = "0.8.6", features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid", "rust_decimal"] }
+tokio = { version = "1.49.0", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
+uuid = { version = "1.19.0", features = ["v4", "serde"] }
+validator = { version = "0.20.0", features = ["derive"] }
+tower-http = { version = "0.5.2", features = ["cors", "trace", "timeout"] }
+utoipa = { version = "5.3.1", features = ["uuid", "chrono"] }
+utoipa-swagger-ui = { version = "8.1.0", features = ["axum"] }
